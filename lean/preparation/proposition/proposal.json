@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A core is a finite nonempty set $S\\subseteq\\mathbb Z^2$ with at least as many neighbors inside $S$ as outside for every $p\\in S$.",
+      "id": "finite-nonempty-lattice-core",
+      "lean_fragment": "∀ (translation : ℤ × ℤ) (S : Finset (ℤ × ℤ)),\n    S.Nonempty →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Distinct points $p,q$ are adjacent when $\\|p-q\\|_\\infty\\le 6$. Write $B_6(p)=p+[-6,6]^2$ for the closed square in $\\mathbb R^2$. A core is a finite nonempty set $S\\subseteq\\mathbb Z^2$ with at least as many neighbors inside $S$ as outside for every $p\\in S$. Equivalently, $|S\\cap B_6(p)|\\ge 85$ for every $p\\in S$, counting the center.",
+      "id": "closed-neighborhood-majority",
+      "lean_fragment": "(∀ p ∈ S,\n      85 ≤ (S.filter fun q => (q.1 - p.1).natAbs ≤ 6 ∧ (q.2 - p.2).natAbs ≤ 6).card) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take one representative $d=(a,b)$ from each opposite pair of primitive integer vectors with $0<\\|d\\|_\\infty\\le 6$. Here primitive means $\\gcd(|a|,|b|)=1$.",
+      "id": "primitive-direction-pairs",
+      "lean_fragment": "  let coordinateRange : Finset ℤ := Finset.Icc (-6 : ℤ) 6\n  let directions : Finset (ℤ × ℤ) :=\n    (coordinateRange.product coordinateRange).filter fun d =>\n      (0 < d.1 ∨ (d.1 = 0 ∧ 0 < d.2)) ∧ Nat.gcd d.1.natAbs d.2.natAbs = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each representative set $k_d=\\lfloor 6/\\|d\\|_\\infty\\rfloor$ and let",
+      "id": "segment-multiplicity",
+      "lean_fragment": "  let multiplicity (d : ℤ × ℤ) : ℕ :=\n    6 / max d.1.natAbs d.2.natAbs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$H_6=\\sum_d [0,k_d d]\\subseteq \\mathbb R^2,$$\nwhere the sum is a Minkowski sum of real line segments.",
+      "id": "real-zonotope-membership",
+      "lean_fragment": "  let inHull (p : ℤ × ℤ) : Prop :=\n    ∃ weights : (ℤ × ℤ) → ℝ,\n      (∀ d ∈ directions, 0 ≤ weights d ∧ weights d ≤ (multiplicity d : ℝ)) ∧\n      (p.1 : ℝ) = directions.sum (fun d => weights d * (d.1 : ℝ)) ∧\n      (p.2 : ℝ) = directions.sum (fun d => weights d * (d.2 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Changing representatives translates $H_6$ by a lattice vector. The claim ranges over every $t\\in \\mathbb Z^2$ and every core $S$ with $S\\subseteq t+H_6$.",
+      "id": "lattice-translates-and-containment",
+      "lean_fragment": "∀ (translation : ℤ × ℤ) (S : Finset (ℤ × ℤ)),\n    S.Nonempty →\n    (∀ p ∈ S, inHull (p.1 - translation.1, p.2 - translation.2)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a short, independently checkable certificate that every core $S$ of $G_{2,6}$ contained in a lattice translate of $H_6$ has $|S|\\ge 4560$. Mehrdad’s Proposition Six dot One proves $|S|\\ge 4552$, and Appendix A gives a core of size $4560$ inside the prescribed hull. The certificate would establish the reported minimum for cores contained in that hull.",
+      "id": "universal-4560-lower-bound",
+      "lean_fragment": "(∀ p ∈ S,\n      85 ≤ (S.filter fun q => (q.1 - p.1).natAbs ≤ 6 ∧ (q.2 - p.2).natAbs ≤ 6).card) →\n    4560 ≤ S.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f0bf098d8be956a997467164780891de02c2fa6",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for a lower bound of four thousand five hundred sixty points for every radius-six core contained in an integer translate of the prescribed planar zonotope.",
+      "credit": "Navid Mehrdad posed the short-certificate question, proved the lower bound of four thousand five hundred fifty-two points, and exhibited a core of four thousand five hundred sixty points. The paper records the optimum reported by two solvers.",
+      "motivation": "At radius six, the certified lower bound and the exhibited feasible core leave an eight-point gap for cores inside the prescribed planar zonotope.",
+      "statement": "Give a short, independently checkable certificate that every core $S$ of $G_{2,6}$ contained in a lattice translate of $H_6$ has $|S|\\ge 4560$. Mehrdad’s Proposition Six dot One proves $|S|\\ge 4552$, and Appendix A gives a core of size $4560$ inside the prescribed hull. The certificate would establish the reported minimum for cores contained in that hull.",
+      "title": "A short certificate for Mehrdad’s radius-six lattice core minimum"
+    },
+    "zh": {
+      "contribution": "形式命题要求证明，位于指定平面带状多边形任一整数格平移内的每个半径六核心都至少含四千五百六十个格点。",
+      "credit": "Navid Mehrdad 提出了短证书问题，证明了四千五百五十二点的下界，并构造了含四千五百六十点的核心。论文还记录了两种求解器各自报告的最优值。",
+      "motivation": "在半径六时，论文已证下界和指定平面带状多边形内可行核心的点数仍相差八个点。",
+      "statement": "给出一份简短且可独立核验的证书，证明 $G_{2,6}$ 的每个核心 $S$，只要包含于 $H_6$ 的某个整数格平移，就满足 $|S|\\ge 4560$。Mehrdad 在命题六点一中证明了 $|S|\\ge 4552$，并在附录 A 中给出了指定凸包内一个含 $4560$ 点的核心。所求证书将确立论文报告的指定凸包内最小值。",
+      "title": "Mehrdad 的半径六格图核心最小值短证书问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-231003-AEE6-MehrdadRadiusSixCoreCertificate",
+  "review_scope": {
+    "boundary_cases": "The empty set is excluded, all hull and square boundaries are included, and the square count includes the center. Equality in the lower bound is allowed.",
+    "correspondence": {
+      "conclusion": "Every such set has at least four thousand five hundred sixty points. The appendix supplies a set attaining that size.",
+      "correspondence": "Real segment weights encode the prescribed hull and inclusive coordinate differences encode the closed neighborhood. The target requires the lower bound for all qualifying sets.",
+      "definitions": "Definition One dot One and Equations Two and Three give the planar core, its closed majority count, and the real generator zonotope.",
+      "hypotheses": "The finite nonempty lattice set lies in a translate of the radius-six zonotope and meets the closed majority threshold at each selected point.",
+      "reviewer": "site-review-UYaF3J29HjAWpmhbd7JJV2joWK-ItusK2yRbMZHfe1U",
+      "scope": "The assertion concerns the hull-restricted radius-six certificate. The paper poses separate questions about larger hulls and about the thin ring at all radii.",
+      "source_statement": "The second paragraph of Section Seven subsection Two asks for a short certificate for the final eight points beyond Proposition Six dot One at radius six."
+    },
+    "dependencies": "The review uses the first arXiv version of Mehrdad’s article and the coordinate-matched frozen manuscript and target. The Lean statement imports Mathlib.",
+    "domains": "The set and translation use pairs of integers. Segment combinations use real coefficients. Cardinalities and generator multiplicities are natural numbers.",
+    "nonvacuity": "Appendix A subsection Two explicitly gives a radius-six core with four thousand five hundred sixty points inside the prescribed hull.",
+    "preparer": "site-publication-4f0bf098d8be956a997467164780891de02c2fa6",
+    "reviewer": "site-review-UYaF3J29HjAWpmhbd7JJV2joWK-ItusK2yRbMZHfe1U",
+    "source_sha256": "620b73f121f52cc264752d5d28d9059e92fc22c854d673204010fa8120301cc4",
+    "target_digest": "897f5055e8055c05a4d57b9948fff370aa118e3b3d8f3845b2f31317504f3bb7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Navid Mehrdad"
+    ],
+    "locator": "Section Seven, subsection Two, page seventeen, the second paragraph.",
+    "path": "README.md",
+    "prior_credit": "Navid Mehrdad posed the certificate problem, proved the lower bound of four thousand five hundred fifty-two in Proposition Six dot One, and supplied the feasible core of four thousand five hundred sixty points in Appendix A. Subsection Three of Section Six records the optimum reported independently by two solvers.",
+    "revision": "4f0bf098d8be956a997467164780891de02c2fa6",
+    "sha256": "620b73f121f52cc264752d5d28d9059e92fc22c854d673204010fa8120301cc4"
+  },
+  "source_digest": "620b73f121f52cc264752d5d28d9059e92fc22c854d673204010fa8120301cc4",
+  "sources": {
+    "README.md": {
+      "sha256": "620b73f121f52cc264752d5d28d9059e92fc22c854d673204010fa8120301cc4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let coordinateRange : Finset ℤ := Finset.Icc (-6 : ℤ) 6\n  let directions : Finset (ℤ × ℤ) :=\n    (coordinateRange.product coordinateRange).filter fun d =>\n      (0 < d.1 ∨ (d.1 = 0 ∧ 0 < d.2)) ∧ Nat.gcd d.1.natAbs d.2.natAbs = 1\n  let multiplicity (d : ℤ × ℤ) : ℕ :=\n    6 / max d.1.natAbs d.2.natAbs\n  let inHull (p : ℤ × ℤ) : Prop :=\n    ∃ weights : (ℤ × ℤ) → ℝ,\n      (∀ d ∈ directions, 0 ≤ weights d ∧ weights d ≤ (multiplicity d : ℝ)) ∧\n      (p.1 : ℝ) = directions.sum (fun d => weights d * (d.1 : ℝ)) ∧\n      (p.2 : ℝ) = directions.sum (fun d => weights d * (d.2 : ℝ))\n  ∀ (translation : ℤ × ℤ) (S : Finset (ℤ × ℤ)),\n    S.Nonempty →\n    (∀ p ∈ S, inHull (p.1 - translation.1, p.2 - translation.2)) →\n    (∀ p ∈ S,\n      85 ≤ (S.filter fun q => (q.1 - p.1).natAbs ≤ 6 ∧ (q.2 - p.2).natAbs ≤ 6).card) →\n    4560 ≤ S.card\n",
+    "state": "preparing",
+    "target_digest": "897f5055e8055c05a4d57b9948fff370aa118e3b3d8f3845b2f31317504f3bb7"
+  },
+  "target_id": "proposition"
+}
