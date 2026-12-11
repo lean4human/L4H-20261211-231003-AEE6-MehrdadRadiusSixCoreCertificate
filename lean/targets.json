@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-231003-AEE6-MehrdadRadiusSixCoreCertificate",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Give a short, independently checkable certificate that every core $S$ of $G_{2,6}$ contained in a lattice translate of $H_6$ has $|S|\\ge 4560$. Mehrdad’s Proposition Six dot One proves $|S|\\ge 4552$, and Appendix A gives a core of size $4560$ inside the prescribed hull. The certificate would establish the reported minimum for cores contained in that hull.",
+          "title": "A short certificate for Mehrdad’s radius-six lattice core minimum",
+          "value": "The requested certificate would establish the exact minimum size of a core contained in the prescribed planar zonotope at radius six and close the eight-point gap left by the published lower-bound certificate."
+        },
+        "zh": {
+          "statement": "给出一份简短且可独立核验的证书，证明 $G_{2,6}$ 的每个核心 $S$，只要包含于 $H_6$ 的某个整数格平移，就满足 $|S|\\ge 4560$。Mehrdad 在命题六点一中证明了 $|S|\\ge 4552$，并在附录 A 中给出了指定凸包内一个含 $4560$ 点的核心。所求证书将确立论文报告的指定凸包内最小值。",
+          "title": "Mehrdad 的半径六格图核心最小值短证书问题",
+          "value": "所求证书将确立半径六时指定平面带状多边形内核心的精确最小点数，并补齐论文所证下界余下的八点差距。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Navid Mehrdad"
+        ],
+        "locator": "Section Seven, subsection Two, page seventeen, the second paragraph.",
+        "path": "README.md",
+        "prior_credit": "Navid Mehrdad posed the certificate problem, proved the lower bound of four thousand five hundred fifty-two in Proposition Six dot One, and supplied the feasible core of four thousand five hundred sixty points in Appendix A. Subsection Three of Section Six records the optimum reported independently by two solvers.",
+        "revision": "4f0bf098d8be956a997467164780891de02c2fa6",
+        "sha256": "620b73f121f52cc264752d5d28d9059e92fc22c854d673204010fa8120301cc4"
+      },
+      "state": "preparing",
+      "target_digest": "897f5055e8055c05a4d57b9948fff370aa118e3b3d8f3845b2f31317504f3bb7"
+    }
+  }
 }
