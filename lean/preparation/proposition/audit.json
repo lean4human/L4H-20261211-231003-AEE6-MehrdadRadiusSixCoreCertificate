@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty set is excluded. A singleton passes the nonemptiness check and still has to meet the neighborhood threshold.",
+      "clause": "finite-nonempty-lattice-core",
+      "conclusion": "Every nonempty finite set satisfying the geometric and majority premises must have at least four thousand five hundred sixty elements.",
+      "definitions": "A Finset of integer pairs represents finitely many distinct planar lattice points. Its Nonempty predicate implements Mehrdad’s nonemptiness condition.",
+      "dependencies": "Definition One dot One gives the finite nonempty domain. Mathlib supplies the integer and finite set types.",
+      "hypotheses": "Nonemptiness is a separate premise. The hull restriction and the majority rule apply to the same finite set.",
+      "nonvacuity": "Appendix A subsection Two gives a finite nonempty core of the specified size inside the prescribed hull.",
+      "quantifiers": "The target ranges over every finite set of integer pairs and every integer translation, with a hypothesis requiring the set to be nonempty.",
+      "scope_and_credit": "The target specializes Navid Mehrdad’s definition of a core to the planar radius-six graph in the certificate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The center passes both zero-distance tests, and points at distance exactly six pass the inclusive comparisons. Graph adjacency itself is between distinct vertices.",
+      "clause": "closed-neighborhood-majority",
+      "conclusion": "The inclusive coordinate tests and the count threshold together express the paper’s core condition at radius six.",
+      "definitions": "The supremum distance is at most six precisely when both absolute coordinate differences are at most six.",
+      "dependencies": "Definition One dot One supplies the majority rule. Equation Two gives its closed-square count, explicitly including the center.",
+      "hypotheses": "Each vertex has one hundred sixty-eight neighbors in the simple graph. Eighty-four selected neighbors meet the majority rule, and including the center gives eighty-five.",
+      "nonvacuity": "Appendix A verifies the corresponding core threshold at every occupied point of the radius-six witness.",
+      "quantifiers": "Every selected center is tested. At each center the filter counts every selected point in its closed square.",
+      "scope_and_credit": "Mehrdad’s relaxation witness in Section Six identifies the need to test additional selected centers as well as forced centers. The Lean statement checks both.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each coordinate axis contributes its positive primitive direction. A positive first coordinate allows negative second coordinates. Norm six is included.",
+      "clause": "primitive-direction-pairs",
+      "conclusion": "The retained directions are exactly one representative family for the primitive opposite pairs in Equation Three.",
+      "definitions": "The representative has positive first coordinate or zero first coordinate and positive second coordinate. Gcd of the absolute coordinates tests primitivity.",
+      "dependencies": "Equation Three specifies the primitive directions up to sign. Mathlib provides integer absolute values and natural-number gcd.",
+      "hypotheses": "Both coordinates lie between negative six and positive six. The sign rule excludes the zero vector, and the gcd test excludes nonprimitive directions.",
+      "nonvacuity": "The two positive unit vectors are primitive and supply nonparallel generators for the real planar hull.",
+      "quantifiers": "The filter ranges over every ordered pair in the closed integer coordinate box and retains exactly one sign of each qualifying direction.",
+      "scope_and_credit": "Mehrdad permits any family of opposite-pair representatives. The Lean sign choice fixes a family, and changing that family produces a lattice translation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Directions of norm one have multiplicity six, and directions of norm six have multiplicity one. The zero direction is absent from the sum.",
+      "clause": "segment-multiplicity",
+      "conclusion": "The quotient gives the integer multiple that determines the far endpoint of each generator segment.",
+      "definitions": "The maximum of the natural absolute coordinates is the supremum norm. Natural division by this positive number gives the required floor of the quotient.",
+      "dependencies": "The definition immediately before Equation Three uses the floor of the radius divided by the supremum norm.",
+      "hypotheses": "Each effective denominator is an integer from one through six, by the coordinate bounds and representative rule.",
+      "nonvacuity": "Both axial unit vectors have multiplicity six and supply positive-length generators.",
+      "quantifiers": "The multiplicity is used in hull membership for each direction admitted by the finite direction filter.",
+      "scope_and_credit": "This is Mehrdad’s generator length at radius six and serves as the upper bound on the corresponding real weight in the Lean hull.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints of each interval are allowed, so the predicate includes hull boundary points. The integer point is embedded by its real coordinate images.",
+      "clause": "real-zonotope-membership",
+      "conclusion": "The predicate gives membership in the real Minkowski sum of Equation Three for the chosen representatives.",
+      "definitions": "Multiplying a generator direction by a real coefficient from zero through its multiplicity gives exactly the associated segment. The two sums give its contribution to the point coordinates.",
+      "dependencies": "Equation Three defines the zonotope by real segments. Lean expresses the Minkowski sum with two finite sums in the real coordinate space.",
+      "hypotheses": "The coordinates and coefficient bounds are real. Values of the weight function outside the finite direction set do not affect either coordinate sum.",
+      "nonvacuity": "Zero coefficients give the origin, and the axial generator segments make the hull full-dimensional.",
+      "quantifiers": "For every tested lattice point, hull membership asserts existence of a real weight function satisfying closed bounds at each selected direction.",
+      "scope_and_credit": "The membership witnesses use real coefficients as in Mehrdad’s hull. No lattice decomposition theorem is required for this encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero translation and boundary points are allowed. If containment is initially stated with a real translation, Proposition Three dot Six gives hull equality. Corresponding vertices of the two lattice polytopes then differ by an integer vector.",
+      "clause": "lattice-translates-and-containment",
+      "conclusion": "The translation and pointwise membership conditions impose the paper’s hull restriction on the lower bound across every representative convention.",
+      "definitions": "Membership in the translated hull is equivalent to subtracting the translation coordinatewise and checking membership in the original hull.",
+      "dependencies": "Equation Three gives translation invariance under representative choices, and Proposition Three dot Six supplies the entire-hull property.",
+      "hypotheses": "The Lean premise is containment. Mehrdad’s Proposition Three dot Six then gives equality of the set’s convex hull with the prescribed translate when the set is a core.",
+      "nonvacuity": "The normalization used in Appendix A shifts integer coordinate minima and supplies a case within the quantified lattice translations.",
+      "quantifiers": "All integer translations and finite lattice point sets are quantified. Every selected point must satisfy the membership predicate after translation.",
+      "scope_and_credit": "The restriction is the prescribed radius-six hull from Mehrdad’s short-certificate question. Larger-hull and unrestricted optimization questions have separate locations in Section Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the threshold is permitted and attained. The separate certificate in Proposition Six dot One proves four thousand five hundred fifty-two.",
+      "clause": "universal-4560-lower-bound",
+      "conclusion": "The conclusion is a lower bound of four thousand five hundred sixty. Together with the appendix witness it would determine the exact hull-restricted minimum.",
+      "definitions": "Cardinality counts selected lattice points. The threshold is the size of the exhibited feasible radius-six core.",
+      "dependencies": "The original question in Section Seven subsection Two draws on Proposition Six dot One, the solver record in Section Six subsection Three, and the attaining witness in Appendix A subsection Two.",
+      "hypotheses": "The premises are nonemptiness, containment in the prescribed translate, and the closed-square majority at each selected center.",
+      "nonvacuity": "Appendix A supplies an attaining core and verifies its local counts. The two solver reports give the same optimum for the restricted model.",
+      "quantifiers": "The conclusion must hold for every lattice translation and every set that meets all three premises.",
+      "scope_and_credit": "Navid Mehrdad asks for a short certificate and supplies the weaker certificate and witness. The Lean proposition states the required lower bound. The source specifies no formal proof language or length limit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1958dbe82f496ec5ef621c59b509005121099425f1d959233caca49b169295c2",
+  "repository": "lean4human/L4H-20261211-231003-AEE6-MehrdadRadiusSixCoreCertificate",
+  "reviewer_operation": "site-review-UYaF3J29HjAWpmhbd7JJV2joWK-ItusK2yRbMZHfe1U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Seven subsection Two identifies the exact certificate request. Proposition Six dot One gives the certified lower bound, and Section Six subsection Three records the restricted optimum reported by two solvers. Appendix A subsection Two gives the attaining core. Definition One dot One and Equations Two and Three account for the finite nonempty set, majority threshold, radius, and real zonotope. Proposition Three dot Six justifies the lattice-translate formulation even if the initial confinement uses a real translate. The target states the universal lower bound that the certificate must establish.",
+  "source_digest": "620b73f121f52cc264752d5d28d9059e92fc22c854d673204010fa8120301cc4",
+  "target_id": "proposition"
+}
